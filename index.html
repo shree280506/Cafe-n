@@ -304,6 +304,23 @@ main{width:100%;max-width:100%;overflow-x:clip}
  .hero-art{overflow:visible}
 }
 
+
+/* Hard reset for the left-clipped desktop viewport */
+html{width:100%;max-width:100%;overflow-x:hidden;scroll-padding-left:0}
+body{position:relative;left:0!important;width:100%;min-width:0;max-width:100%;margin-left:0!important;transform:none!important}
+header{left:0!important;right:0!important;width:100%;max-width:100%;margin-left:0!important;transform:none!important;display:flex;flex-wrap:nowrap}
+header .brand{flex:0 0 auto;margin-left:0}
+header nav{flex:0 1 auto;min-width:0}
+.hero{position:relative;left:0!important;right:auto;width:100%;max-width:100%;margin-left:0!important;transform:none!important;overflow:hidden}
+.hero-text{position:relative;left:0!important;right:auto;transform:none!important;width:100%;min-width:0;max-width:100%;padding-left:0}
+.hero h1{display:block;position:relative;left:0!important;transform:none!important;width:100%;max-width:100%;margin-left:0!important;text-indent:0;white-space:normal}
+@media(min-width:851px){
+ header{gap:clamp(14px,2vw,28px)}
+ header nav{gap:clamp(14px,2vw,30px)}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);padding-left:clamp(32px,6vw,88px);padding-right:clamp(32px,6vw,88px)}
+ .hero-text{justify-self:start}
+}
+
 </style>
 </head>
 <body>
@@ -415,6 +432,13 @@ main{width:100%;max-width:100%;overflow-x:clip}
   <footer><a class="brand" href="#home">Cafe!n ♡</a><p>Coffee • Comfort • Conversations</p><p>Made with love and a little extra foam ☕</p><p>© <span id="year"></span> Cafe!n</p></footer>
 
   <script>
+
+    // Reset any stale horizontal scroll position restored by the browser.
+    const resetCafeHorizontalPosition = () => {
+      if (window.scrollX !== 0) window.scrollTo({ left: 0, top: window.scrollY, behavior: 'instant' });
+    };
+    resetCafeHorizontalPosition();
+    window.addEventListener('pageshow', resetCafeHorizontalPosition);
 // Editable Cafe!n sample catalogue. Set price to a number only after the cafe confirms it.
 const MENU_ITEMS=[
 {id:'cappuccino',name:'Cappuccino',category:'coffee',description:'A comforting classic with espresso and a soft cloud of milk foam.',price:149,image:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85',label:'THE CLASSIC'},
