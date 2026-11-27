@@ -330,7 +330,34 @@ const MENU_ITEMS=[
 {id:'sandwich',name:'Grilled Veg Sandwich',category:'snack',description:'Toasted bread with a colourful, savoury filling.',price:149,image:'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=85'},
 {id:'fries',name:'Seasoned Fries',category:'snack',description:'Crisp golden fries, perfect for sharing.',price:99,image:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85'}];
 const menuGrid=document.querySelector('#menu-grid'),menuSearch=document.querySelector('#menu-search');let activeMenuFilter='all';
-function renderMenu(){const term=(menuSearch?.value||'').trim().toLowerCase();const items=MENU_ITEMS.filter(i=>(activeMenuFilter==='all'||i.category===activeMenuFilter)&&(i.name+' '+i.description).toLowerCase().includes(term));menuGrid.innerHTML=items.length?items.map(i=>'<article class="menu-card editorial-card"><div class="food-art"><img src="'+i.image+'" alt="'+i.name+'" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85';"><span>'+(i.label||'A CAFE!N FAVOURITE')+'</span></div><div class="menu-card-body"><div class="card-top"><h3>'+i.name+'</h3><span class="price">'+(i.price==null?'Price to be added':'₹'+Number(i.price).toLocaleString('en-IN'))+'</span></div><p>'+i.description+'</p><span class="tag">'+i.category.toUpperCase()+'</span>'+(['coffee','cold','tea'].includes(i.category)?'<button class="customise-link" type="button" data-customise="'+i.id+'">Make it yours ↗</button>':'')+'</div></article>').join(''):'<div class="menu-empty">No treats found. Try another search. ♡</div>';menuGrid.querySelectorAll('[data-customise]').forEach(btn=>btn.addEventListener('click',()=>openCustomiser(btn.dataset.customise)));}
+function renderMenu(){
+  const term=(menuSearch?.value||'').trim().toLowerCase();
+  const items=MENU_ITEMS.filter(i=>(activeMenuFilter==='all'||i.category===activeMenuFilter)&&(i.name+' '+i.description).toLowerCase().includes(term));
+  menuGrid.innerHTML=items.length?items.map(i=>`
+    <article class="menu-card editorial-card">
+      <div class="food-art">
+        <img src="${i.image}" alt="${i.name}" loading="lazy">
+        <span>${i.label||'A CAFE!N FAVOURITE'}</span>
+      </div>
+      <div class="menu-card-body">
+        <div class="card-top"><h3>${i.name}</h3><span class="price">${i.price==null?'Price to be added':'₹'+Number(i.price).toLocaleString('en-IN')}</span></div>
+        <p>${i.description}</p><span class="tag">${i.category.toUpperCase()}</span>
+        ${['coffee','cold','tea'].includes(i.category)?'<button class="customise-link" type="button" data-customise="'+i.id+'">Make it yours ↗</button>':''}
+      </div>
+    </article>`).join(''):'<div class="menu-empty">No treats found. Try another search. ♡</div>';
+  menuGrid.querySelectorAll('.food-art img').forEach(img=>{
+    img.addEventListener('error',()=>{
+      if(img.dataset.fallback!=='used'){
+        img.dataset.fallback='used';
+        img.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80';
+      }else{
+        img.style.display='none';
+        img.parentElement.classList.add('image-unavailable');
+      }
+    });
+  });
+  menuGrid.querySelectorAll('[data-customise]').forEach(btn=>btn.addEventListener('click',()=>openCustomiser(btn.dataset.customise)));
+}
 document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.filter-btn.active')?.classList.remove('active');btn.classList.add('active');activeMenuFilter=btn.dataset.filter;renderMenu();}));menuSearch?.addEventListener('input',renderMenu);
 function openCustomiser(id){const item=MENU_ITEMS.find(i=>i.id===id);if(!item)return;document.querySelector('#customise-title').textContent=item.name;document.querySelector('#customise-description').textContent=item.description;document.querySelector('#customise-feedback').textContent='';document.querySelector('#customise-dialog').showModal();}
 document.querySelector('#customise-done')?.addEventListener('click',()=>{const choices=['drink-size','drink-milk','drink-sugar','drink-extra'].map(id=>document.getElementById(id).value);document.querySelector('#customise-feedback').textContent='Your choices: '+choices.join(' · ')+'. Saved for this preview only.';});renderMenu();
