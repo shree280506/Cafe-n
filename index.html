@@ -321,6 +321,24 @@ header nav{flex:0 1 auto;min-width:0}
  .hero-text{justify-self:start}
 }
 
+
+/* Events, offers and Cafe!n rewards */
+.community-hub{padding:88px clamp(20px,6vw,80px);background:linear-gradient(145deg,#fffaf5,#f3e4e0)}
+.hub-head{text-align:center;max-width:720px;margin:0 auto 36px}.hub-head .eyebrow{letter-spacing:.2em}.hub-head h2{font:600 clamp(2.5rem,6vw,4.4rem)/1.02 'Playfair Display',serif;margin:14px 0;color:#49342f}.hub-head h2 em{color:#b97886;font-weight:500}.hub-head p{color:#8b746b;line-height:1.7}
+.hub-grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hub-card{background:#fffdfa;border:1px solid #eadbd3;border-radius:18px;overflow:hidden;box-shadow:0 10px 0 #eadbd3,0 18px 35px rgba(91,61,51,.09);transition:transform .3s,box-shadow .3s;transform-style:preserve-3d}
+.hub-card:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 12px 0 #e7d2c8,0 27px 42px rgba(91,61,51,.16)}
+.hub-card-art{height:145px;display:grid;place-items:center;font-size:4rem;background:radial-gradient(circle at 50% 35%,#fff,#f1d8d8 72%,#dfb7bc)}
+.hub-card:nth-child(2) .hub-card-art{background:radial-gradient(circle at 50% 35%,#fff,#e9e8d8 72%,#c7c7a6)}
+.hub-card:nth-child(3) .hub-card-art{background:radial-gradient(circle at 50% 35%,#fff,#f0dfc9 72%,#d8b99c)}
+.hub-card-body{padding:20px}.hub-card small{color:#a95870;font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.hub-card h3{font:600 1.35rem 'Playfair Display',serif;color:#49342f;margin:9px 0}.hub-card p{color:#8b746b;font-size:.83rem;line-height:1.65;min-height:48px;margin-bottom:0}
+.hub-footnote{text-align:center;color:#9b8177;font-size:.7rem;margin:25px auto 0;max-width:750px;line-height:1.6}
+.reward-panel{max-width:900px;margin:55px auto 0;padding:clamp(22px,4vw,38px);border-radius:24px;background:linear-gradient(130deg,#553a36,#8b5862);color:#fff9f3;box-shadow:0 12px 0 #49312e,0 28px 48px rgba(75,47,43,.2);display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.reward-panel h3{font:600 clamp(1.8rem,4vw,2.6rem) 'Playfair Display',serif;margin:9px 0}.reward-panel p{color:#f1deda;font-size:.84rem;line-height:1.65;margin:0}.reward-points{font:700 2.4rem 'Playfair Display',serif;color:#ffe2b8;text-align:center}.reward-progress{height:9px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:17px}.reward-progress span{display:block;height:100%;width:0;background:#f5c9a7;border-radius:99px;transition:width .4s}
+.reward-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.reward-actions button{border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:10px 15px;background:rgba(255,255,255,.1);color:white;font:600 .75rem 'DM Sans',sans-serif;cursor:pointer}.reward-actions button:hover{background:rgba(255,255,255,.2)}
+@media(max-width:800px){.hub-grid{grid-template-columns:1fr 1fr}.reward-panel{grid-template-columns:1fr}.reward-points{text-align:left}}
+@media(max-width:560px){.hub-grid{grid-template-columns:1fr}.hub-card-art{height:125px}}
+
 </style>
 </head>
 <body>
@@ -424,6 +442,21 @@ header nav{flex:0 1 auto;min-width:0}
 <div class="menu-grid editorial-grid" id="menu-grid" aria-live="polite"></div>
 <div class="menu-bottom reveal"><span>MADE WITH CARE, SERVED WITH LOVE</span><span>Take your time. Stay a little longer. ♡</span></div></section>
 <dialog class="customise-dialog" id="customise-dialog" aria-labelledby="customise-title"><form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form><div class="dialog-kicker">MAKE IT YOURS · CAFE!N</div><h2 id="customise-title">Your little coffee moment</h2><p id="customise-description"></p><div class="customise-fields"><label>Size<select id="drink-size"><option>Regular</option><option>Large</option></select></label><label>Milk<select id="drink-milk"><option>Regular milk</option><option>Oat milk</option><option>Almond milk</option><option>No milk</option></select></label><label>Sweetness<select id="drink-sugar"><option>Regular</option><option>No sugar</option><option>Less sugar</option><option>Extra sweet</option></select></label><label>Extra<select id="drink-extra"><option>No extra</option><option>Extra espresso shot</option><option>Vanilla</option><option>Caramel</option></select></label></div><p class="dialog-hint">This is a customisation preview only. Final options and extra charges need cafe confirmation.</p><button type="button" class="button dialog-done" id="customise-done">Save my choices</button><p class="dialog-feedback" id="customise-feedback" role="status"></p></dialog>
+
+    <section class="community-hub" id="events-offers">
+      <div class="hub-head reveal"><div class="eyebrow">GOOD TIMES, LITTLE EXTRAS</div><h2>More reasons to <em>drop by.</em></h2><p>Catch a cosy cafe moment, discover a special offer or make memories with the Cafe!n community.</p></div>
+      <div class="hub-grid">
+        <article class="hub-card reveal"><div class="hub-card-art">🎸☕</div><div class="hub-card-body"><small>UPCOMING EVENT · DATE TBA</small><h3>Acoustic Coffee Evening</h3><p>Unwind with mellow live music, your favourite coffee and good company. Event date and booking details coming soon.</p></div></article>
+        <article class="hub-card reveal"><div class="hub-card-art">🎨🥛</div><div class="hub-card-body"><small>COMMUNITY EVENT · DATE TBA</small><h3>Latte Art Session</h3><p>Learn the little tricks behind a beautiful pour. Watch this space for the next workshop announcement.</p></div></article>
+        <article class="hub-card reveal"><div class="hub-card-art">🍰🎁</div><div class="hub-card-body"><small>CAFE!N SPECIALS</small><h3>Sweet Treat Pairings</h3><p>Ask our team about current coffee-and-dessert combinations and in-store specials.</p></div></article>
+      </div>
+      <p class="hub-footnote">Event dates, availability and offers are illustrative placeholders until Cafe!n confirms the actual schedule and promotions.</p>
+      <div class="reward-panel reveal">
+        <div><div class="eyebrow" style="color:#f4c7c8">THE LITTLE JOY CLUB</div><h3>Every visit deserves a little love.</h3><p>Collect points when you visit Cafe!n and unlock treats. Join-up and earning rules will be confirmed by the cafe.</p><div class="reward-progress"><span id="reward-progress-fill"></span></div><p id="reward-progress-copy" style="margin-top:9px;font-size:.72rem">Demo reward tracker · 0 / 100 points to your next treat</p><div class="reward-actions"><button type="button" id="reward-demo-add">Preview +10 points</button><button type="button" id="reward-demo-reset">Reset preview</button></div></div>
+        <div class="reward-points"><span id="reward-points-value">0</span><div style="font:600 .65rem 'DM Sans',sans-serif;letter-spacing:.15em">POINTS</div></div>
+      </div>
+    </section>
+
     <section class="quote"><blockquote>“A little coffee, a little sweetness, and a whole lot of happiness.”</blockquote><p>Your happy place • Cafe!n</p></section>
     <section class="content visit" id="visit">
       <div class="section-heading reveal"><div class="eyebrow">Come say hello</div><h2>Your cozy corner is waiting.</h2><p>Bring your favourite people, or just bring yourself. There's always time for a lovely coffee break.</p><a class="button" href="#home">Back to the top ↑</a></div>
@@ -541,6 +574,30 @@ document.querySelector('#customise-done')?.addEventListener('click',()=>{const c
       });
       heroArt.addEventListener('pointerleave', () => { cupScene.style.transform = ''; });
     }
+
+    // Loyalty preview only: points are stored in this browser, not a live customer account.
+    (() => {
+      const key='cafein_reward_demo_points';
+      const value=document.querySelector('#reward-points-value');
+      const fill=document.querySelector('#reward-progress-fill');
+      const copy=document.querySelector('#reward-progress-copy');
+      if(!value||!fill||!copy)return;
+      let points=Number(localStorage.getItem(key)||0);
+      const paint=()=>{
+        value.textContent=String(points);
+        const progress=points%100;
+        fill.style.width=progress+'%';
+        copy.textContent='Demo reward tracker · '+progress+' / 100 points to your next treat';
+      };
+      document.querySelector('#reward-demo-add')?.addEventListener('click',()=>{
+        points+=10;localStorage.setItem(key,String(points));paint();
+      });
+      document.querySelector('#reward-demo-reset')?.addEventListener('click',()=>{
+        points=0;localStorage.setItem(key,'0');paint();
+      });
+      paint();
+    })();
+
     // Stagger menu-card entrances for a softer, more polished reveal.
     document.querySelectorAll('.menu-card').forEach((card, index) => {
       card.style.transitionDelay = `${(index % 3) * 75}ms`;
