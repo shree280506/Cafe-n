@@ -76,10 +76,41 @@
 h1, h2, h3, p, .menu-card, .gallery img {
   animation: popUpLine 1s ease both;
 }
+        .coffee-entry {
+  position: fixed;
+  bottom: 20px;
+  left: -120px;
+  font-size: 65px;
+  z-index: 999;
+  pointer-events: none;
+  animation: coffeeCome 4s ease-in-out infinite;
+}
+
+@keyframes coffeeCome {
+  0% {
+    left: -120px;
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  40% {
+    left: 40%;
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  70% {
+    left: 40%;
+    transform: scale(1);
+  }
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
     </style>
 </head>
 
 <body>
+    <div class="coffee-entry">🫴🏻☕</div>
 
 <header>
     <h1>Cafe!n</h1>
