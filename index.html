@@ -61,7 +61,21 @@
             color: white;
             text-align: center;
             padding: 20px;
-        }
+        }/* Pop-up animation for every line */
+@keyframes popUpLine {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+h1, h2, h3, p, .menu-card, .gallery img {
+  animation: popUpLine 0.8s ease both;
+}
     </style>
 </head>
 
