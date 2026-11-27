@@ -273,6 +273,37 @@
 @media(max-width:650px){.pinterest-board{padding:65px 14px 75px}.pinboard-stage{height:650px}.pin-note{width:150px;min-height:120px;padding:22px 13px 13px}.pin-note b{font-size:1.15rem}.pin-note-top{top:55px;left:3%}.pin-note-side{top:395px;right:3%}.pin-photo{width:150px;height:190px;padding:9px 9px 34px}.pin-photo-main{top:160px;left:30%;width:175px;height:220px}.pin-photo-matcha{top:35px;right:2%;width:135px;height:170px}.pin-photo-sweet{bottom:55px;left:4%;width:155px;height:175px}.pin-image-cup{font-size:4.5rem}.pin-image-matcha,.pin-image-sweet{font-size:4rem}.pin-photo-caption{font-size:.8rem}.sticker-heart{top:30px;left:30%;font-size:3rem}.sticker-spark{bottom:30px;right:28%;font-size:3rem}.doodle-one{top:290px;left:4%;font-size:.9rem}.doodle-two{bottom:10px;right:4%;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){[data-draggable]{transition:none!important}}
 
+
+/* Desktop hero alignment + horizontal overflow safeguard */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+main{width:100%;max-width:100%;overflow-x:clip}
+.hero{
+  width:100%;max-width:100%;min-width:0;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  padding-left:clamp(28px,7vw,104px);
+  padding-right:clamp(28px,7vw,104px);
+  gap:clamp(18px,3vw,42px);
+}
+.hero-text,.hero-art{min-width:0;max-width:100%}
+.hero-text{width:100%;position:relative;z-index:1}
+.hero h1{width:100%;max-width:100%;font-size:clamp(3rem,5.7vw,5.9rem);overflow-wrap:normal;word-break:normal}
+.hero-art{width:100%;overflow:visible}
+@media(min-width:851px) and (max-width:1100px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);padding-left:34px;padding-right:34px}
+ .hero h1{font-size:clamp(3rem,5.2vw,4.7rem)}
+ .cup-scene{transform:scale(.88) rotateY(-13deg) rotateX(5deg)}
+}
+@media(max-width:850px){
+ .hero{grid-template-columns:minmax(0,1fr);padding-left:24px;padding-right:24px}
+ .hero-text{margin-inline:auto}
+ .hero h1{font-size:clamp(3.1rem,9vw,5rem)}
+}
+@media(max-width:600px){
+ .hero{padding-left:20px;padding-right:20px}
+ .hero h1{font-size:clamp(2.8rem,12vw,4.2rem)}
+ .hero-art{overflow:visible}
+}
+
 </style>
 </head>
 <body>
